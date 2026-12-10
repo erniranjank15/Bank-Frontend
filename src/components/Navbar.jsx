@@ -41,15 +41,25 @@ const Navbar = () => {
               </Link>
               
               {!user ? (
-                // Not logged in - only show Register
-                <Link
-                  to="/register"
-                  className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
-                    isActive('/register') ? 'bg-blue-700' : ''
-                  }`}
-                >
-                  Register
-                </Link>
+                // Not logged in - show Sign In and Register
+                <>
+                  <Link
+                    to="/login"
+                    className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
+                      isActive('/login') ? 'bg-blue-700' : ''
+                    }`}
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/register"
+                    className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
+                      isActive('/register') ? 'bg-blue-700' : ''
+                    }`}
+                  >
+                    Register
+                  </Link>
+                </>
               ) : (
                 // Logged in
                 <>
@@ -130,16 +140,27 @@ const Navbar = () => {
               </Link>
               
               {!user ? (
-                // Not logged in - only show Register
-                <Link
-                  to="/register"
-                  onClick={closeMobileMenu}
-                  className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
-                    isActive('/register') ? 'bg-blue-800' : ''
-                  }`}
-                >
-                  Register
-                </Link>
+                // Not logged in - show Sign In and Register
+                <>
+                  <Link
+                    to="/login"
+                    onClick={closeMobileMenu}
+                    className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
+                      isActive('/login') ? 'bg-blue-800' : ''
+                    }`}
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={closeMobileMenu}
+                    className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
+                      isActive('/register') ? 'bg-blue-800' : ''
+                    }`}
+                  >
+                    Register
+                  </Link>
+                </>
               ) : (
                 // Logged in
                 <>
