@@ -6,6 +6,7 @@ import {
   LOAN_PRODUCTS,
   calculateAccountInterest,
   calculateEMI,
+  formatINR,
   loadStoredList,
   saveStoredList,
   appendTransaction,
@@ -368,35 +369,35 @@ const Dashboard = () => {
 
         {/* Summary KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-5 text-white shadow-lg shadow-slate-900/10">
+          <div className="min-w-0 rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-5 text-white shadow-lg shadow-slate-900/10">
             <p className="text-xs font-medium uppercase tracking-wider text-blue-200/80">
               Total Balance
             </p>
-            <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums">
-              ₹{userInfo.total_balance || 0}
+            <p className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight tabular-nums break-all">
+              ₹{formatINR(userInfo.total_balance || 0)}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm">
+          <div className="min-w-0 rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm">
             <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
               Total Accounts
             </p>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
+            <p className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
               {userInfo.accounts?.length || 0}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm">
+          <div className="min-w-0 rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm">
             <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
               Savings Interest (4.5% p.a.)
             </p>
-            <p className="mt-2 text-2xl font-bold tracking-tight text-emerald-600 tabular-nums">
-              +₹{totalSavingsInterest.annual}
+            <p className="mt-2 text-2xl font-bold tracking-tight text-emerald-600 tabular-nums break-all">
+              +₹{formatINR(totalSavingsInterest.annual)}
               <span className="text-xs font-medium text-slate-400 ml-1">/yr</span>
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm">
+          <div className="min-w-0 rounded-2xl bg-white border border-slate-200/80 p-5 shadow-sm">
             <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
               Active Loans
             </p>
@@ -534,24 +535,32 @@ const Dashboard = () => {
           </div>
 
           {/* Savings Interest Summary */}
-          <div className="bg-gradient-to-br from-emerald-50 to-teal-50/60 rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-2">
+          <div className="bg-gradient-to-br from-emerald-50 to-teal-50/60 rounded-2xl border border-emerald-200/80 p-5 shadow-sm overflow-hidden">
+            <div className="flex items-center justify-between gap-2 mb-2">
               <h3 className="text-sm font-bold text-emerald-950">Savings Interest</h3>
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                 4.5% p.a.
               </span>
             </div>
-            <p className="text-xs text-emerald-800/80 mb-3">
-              Estimated earnings across {savingsAccounts.length} savings account(s) (₹{totalSavingsBalance} total).
+            <p className="text-xs text-emerald-800/80 mb-4 break-words">
+              Estimated earnings across {savingsAccounts.length} savings account(s) (₹{formatINR(totalSavingsBalance)} total).
             </p>
-            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-emerald-200/70">
-              <div>
-                <p className="text-[11px] uppercase tracking-wider text-emerald-700 font-medium">Monthly Est.</p>
-                <p className="text-lg font-bold text-emerald-900 tabular-nums">₹{totalSavingsInterest.monthly}</p>
+            <div className="space-y-3 pt-3 border-t border-emerald-200/70">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[11px] uppercase tracking-wider text-emerald-700 font-semibold shrink-0">
+                  Monthly Est.
+                </span>
+                <span className="text-base font-bold text-emerald-900 tabular-nums break-all text-right">
+                  ₹{formatINR(totalSavingsInterest.monthly)}
+                </span>
               </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-wider text-emerald-700 font-medium">Annual Est.</p>
-                <p className="text-lg font-bold text-emerald-900 tabular-nums">₹{totalSavingsInterest.annual}</p>
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[11px] uppercase tracking-wider text-emerald-700 font-semibold shrink-0">
+                  Annual Est.
+                </span>
+                <span className="text-base font-bold text-emerald-900 tabular-nums break-all text-right">
+                  ₹{formatINR(totalSavingsInterest.annual)}
+                </span>
               </div>
             </div>
           </div>
@@ -756,13 +765,13 @@ const Dashboard = () => {
                             </p>
                           </div>
 
-                          <div className="flex items-center gap-3">
-                            <div className="text-right">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="text-right min-w-0">
                               <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                                 Available Balance
                               </p>
-                              <span className="text-2xl font-bold text-emerald-600 tabular-nums">
-                                ₹{account.balance}
+                              <span className="text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums break-all">
+                                ₹{formatINR(account.balance)}
                               </span>
                             </div>
                             {editingAccount !== account.acc_no && (
@@ -867,12 +876,12 @@ const Dashboard = () => {
                                 <span className="font-medium text-emerald-900">
                                   Projected {account.acc_type} interest ({interest.rate}% p.a.)
                                 </span>
-                                <div className="flex items-center gap-4 tabular-nums">
+                                <div className="flex flex-wrap items-center gap-4 tabular-nums">
                                   <span className="text-emerald-800">
-                                    Monthly: <strong>₹{interest.monthly}</strong>
+                                    Monthly: <strong>₹{formatINR(interest.monthly)}</strong>
                                   </span>
                                   <span className="text-emerald-800">
-                                    Annual: <strong>₹{interest.annual}</strong>
+                                    Annual: <strong>₹{formatINR(interest.annual)}</strong>
                                   </span>
                                 </div>
                               </div>
@@ -1121,18 +1130,18 @@ const Dashboard = () => {
                   </div>
 
                   {/* Live EMI Preview */}
-                  <div className="mt-5 rounded-xl bg-slate-50 border border-slate-200/80 p-4 grid grid-cols-3 gap-4 text-center">
-                    <div>
+                  <div className="mt-5 rounded-xl bg-slate-50 border border-slate-200/80 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div className="min-w-0">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Monthly EMI</p>
-                      <p className="mt-1 text-lg font-bold text-blue-600 tabular-nums">₹{loanPreview.emi}</p>
+                      <p className="mt-1 text-lg font-bold text-blue-600 tabular-nums break-all">₹{formatINR(loanPreview.emi)}</p>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Interest</p>
-                      <p className="mt-1 text-lg font-bold text-slate-900 tabular-nums">₹{loanPreview.totalInterest}</p>
+                      <p className="mt-1 text-lg font-bold text-slate-900 tabular-nums break-all">₹{formatINR(loanPreview.totalInterest)}</p>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Payable</p>
-                      <p className="mt-1 text-lg font-bold text-slate-900 tabular-nums">₹{loanPreview.totalPayable}</p>
+                      <p className="mt-1 text-lg font-bold text-slate-900 tabular-nums break-all">₹{formatINR(loanPreview.totalPayable)}</p>
                     </div>
                   </div>
 

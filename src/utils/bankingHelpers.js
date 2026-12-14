@@ -1,3 +1,17 @@
+export const formatINR = (value) => {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return "0";
+  if (Math.abs(num) >= 1e12) {
+    return new Intl.NumberFormat("en-IN", {
+      notation: "compact",
+      maximumFractionDigits: 2,
+    }).format(num);
+  }
+  return new Intl.NumberFormat("en-IN", {
+    maximumFractionDigits: 2,
+  }).format(num);
+};
+
 export const ACCOUNT_INTEREST_RATES = {
   savings: 4.5,
   current: 0,

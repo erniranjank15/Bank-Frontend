@@ -4,6 +4,7 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import {
   ACCOUNT_INTEREST_RATES,
+  formatINR,
   loadStoredList,
   appendTransaction,
 } from '../utils/bankingHelpers';
@@ -284,12 +285,12 @@ const Admin = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-5 text-white shadow-lg shadow-slate-900/10">
+          <div className="min-w-0 rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-5 text-white shadow-lg shadow-slate-900/10">
             <p className="text-xs font-medium uppercase tracking-wider text-blue-200/80">
               Total System Balance
             </p>
-            <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums">
-              ₹{totalSystemBalance}
+            <p className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight tabular-nums break-all">
+              ₹{formatINR(totalSystemBalance)}
             </p>
           </div>
 
