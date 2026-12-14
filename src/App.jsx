@@ -12,7 +12,7 @@ import 'react-toastify/dist/ReactToastify.css';
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />

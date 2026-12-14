@@ -35,47 +35,69 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <form onSubmit={handleSubmit} className="w-full max-w-md p-8 bg-white rounded-lg shadow-md">
-        <h2 className="text-3xl font-bold mb-6 text-center text-gray-900">Sign In</h2>
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-50 via-blue-50/50 to-indigo-50/40">
+      <div className="w-full max-w-md">
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white/95 backdrop-blur p-8 sm:p-9 rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/60"
+        >
+          {/* Header */}
+          <div className="text-center mb-7">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-600/25 mb-4">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+              Welcome back
+            </h2>
+            <p className="mt-1.5 text-sm text-slate-500">
+              Sign in to access your SecureBank account
+            </p>
+          </div>
 
-        <Input
-          name="username"
-          value={data.username}
-          onChange={handleChange}
-          placeholder="Username"
-          required
-        />
+          <Input
+            label="Username"
+            name="username"
+            value={data.username}
+            onChange={handleChange}
+            placeholder="Enter your username"
+            required
+          />
 
-        <Input
-          name="password"
-          type="password"
-          value={data.password}
-          onChange={handleChange}
-          placeholder="Password"
-          required
-        />
+          <Input
+            label="Password"
+            name="password"
+            type="password"
+            value={data.password}
+            onChange={handleChange}
+            placeholder="Enter your password"
+            required
+          />
 
-        {/* Forgot password link */}
-        <div className="mb-4 text-right">
-          <a
-            href="/forgot-password"
-            className="text-sm text-blue-600 hover:text-blue-800 font-medium"
-          >
-            Forgot Password?
-          </a>
-        </div>
+          {/* Forgot password link */}
+          <div className="mb-6 flex justify-end">
+            <a
+              href="/forgot-password"
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors"
+            >
+              Forgot Password?
+            </a>
+          </div>
 
-        <Button type="submit">Sign In</Button>
+          <Button type="submit">Sign In</Button>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
-          Don't have an account?{' '}
-          <a href="/register" className="text-blue-600 hover:text-blue-500 font-medium">
-            Register here
-          </a>
-        </p>
-      </form>
-
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Don't have an account?{' '}
+            <a
+              href="/register"
+              className="text-blue-600 hover:text-blue-700 font-semibold transition-colors"
+            >
+              Register here
+            </a>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };

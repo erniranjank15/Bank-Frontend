@@ -19,14 +19,26 @@ const StepBar = ({ current }) => (
           {/* circle */}
           <div className="flex flex-col items-center">
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300
-                ${done ? "bg-green-500 text-white" : active ? "bg-blue-600 text-white ring-4 ring-blue-200" : "bg-gray-200 text-gray-500"}`}
+              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300
+                ${
+                  done
+                    ? "bg-emerald-500 text-white shadow-sm shadow-emerald-500/30"
+                    : active
+                    ? "bg-gradient-to-br from-blue-600 to-indigo-600 text-white ring-4 ring-blue-100 shadow-sm"
+                    : "bg-slate-100 text-slate-400 border border-slate-200"
+                }`}
             >
-              {done ? "✓" : i + 1}
+              {done ? (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              ) : (
+                i + 1
+              )}
             </div>
             <span
-              className={`mt-1 text-xs font-medium whitespace-nowrap transition-colors duration-300
-                ${active ? "text-blue-600" : done ? "text-green-600" : "text-gray-400"}`}
+              className={`mt-1.5 text-[11px] font-semibold whitespace-nowrap transition-colors duration-300
+                ${active ? "text-blue-600" : done ? "text-emerald-600" : "text-slate-400"}`}
             >
               {label}
             </span>
@@ -34,8 +46,8 @@ const StepBar = ({ current }) => (
           {/* connector */}
           {i < steps.length - 1 && (
             <div
-              className={`w-16 h-1 mx-1 mb-4 rounded transition-colors duration-300
-                ${done ? "bg-green-400" : "bg-gray-200"}`}
+              className={`w-14 sm:w-16 h-0.5 mx-2 mb-5 rounded-full transition-colors duration-300
+                ${done ? "bg-emerald-400" : "bg-slate-200"}`}
             />
           )}
         </div>
@@ -126,15 +138,15 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-50 via-blue-50/50 to-indigo-50/40">
       <div className="w-full max-w-md">
         {/* Card */}
-        <div className="bg-white rounded-2xl shadow-lg p-8">
+        <div className="bg-white/95 backdrop-blur rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/60 p-8 sm:p-9">
           {/* Header */}
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-blue-100 mb-3">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-600/25 mb-4">
               <svg
-                className="w-7 h-7 text-blue-600"
+                className="w-6 h-6"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2}
@@ -147,8 +159,8 @@ const ForgotPassword = () => {
                 />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900">Forgot Password</h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Forgot Password</h1>
+            <p className="text-sm text-slate-500 mt-1.5">
               {step === 0 && "Enter your email to receive a one-time password."}
               {step === 1 && "Enter the 6-digit OTP sent to your email."}
               {step === 2 && "Choose a new secure password."}
@@ -180,9 +192,9 @@ const ForgotPassword = () => {
           {/* ── Step 1: OTP ── */}
           {step === 1 && (
             <form onSubmit={handleVerifyOtp} noValidate>
-              <p className="text-sm text-gray-500 mb-3">
-                OTP sent to <span className="font-semibold text-gray-700">{email}</span>
-              </p>
+              <div className="mb-4 rounded-xl bg-blue-50/70 border border-blue-100 px-3.5 py-2.5 text-xs text-slate-600">
+                OTP sent to <span className="font-semibold text-slate-900">{email}</span>
+              </div>
               <Input
                 id="fp-otp"
                 name="otp"
@@ -205,7 +217,7 @@ const ForgotPassword = () => {
                 <button
                   type="button"
                   onClick={() => setStep(0)}
-                  className="text-gray-500 hover:text-gray-700 underline"
+                  className="text-slate-500 hover:text-slate-800 font-medium transition-colors"
                 >
                   ← Change email
                 </button>
@@ -213,7 +225,7 @@ const ForgotPassword = () => {
                   type="button"
                   onClick={handleResend}
                   disabled={loading}
-                  className="text-blue-600 hover:text-blue-800 font-medium disabled:opacity-50"
+                  className="text-blue-600 hover:text-blue-700 font-semibold disabled:opacity-50 transition-colors"
                 >
                   Resend OTP
                 </button>
@@ -244,6 +256,7 @@ const ForgotPassword = () => {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
               />
+
               <Button type="submit" loading={loading}>
                 {loading ? "Resetting…" : "Reset Password"}
               </Button>
@@ -251,11 +264,11 @@ const ForgotPassword = () => {
           )}
 
           {/* Back to login */}
-          <p className="mt-6 text-center text-sm text-gray-500">
+          <p className="mt-6 text-center text-sm text-slate-500">
             Remembered it?{" "}
             <a
               href="/login"
-              className="text-blue-600 hover:text-blue-800 font-medium"
+              className="text-blue-600 hover:text-blue-700 font-semibold transition-colors"
             >
               Back to Sign In
             </a>

@@ -17,67 +17,94 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const navLinkClass = (active) =>
+    `px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
+      active
+        ? "bg-white/15 text-white shadow-sm"
+        : "text-slate-300 hover:text-white hover:bg-white/10"
+    }`;
+
+  const mobileLinkClass = (active) =>
+    `block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+      active
+        ? "bg-blue-600/25 text-white border border-blue-500/30"
+        : "text-slate-300 hover:bg-white/10 hover:text-white"
+    }`;
+
   return (
-    <nav className="bg-blue-600 text-white shadow-lg">
+    <nav className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-white/10 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo/Brand */}
           <div className="flex items-center">
-            <Link to="/" className="text-xl font-bold hover:text-blue-200" onClick={closeMobileMenu}>
-              🏦 SecureBank
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 group"
+              onClick={closeMobileMenu}
+            >
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-md shadow-blue-500/25 transition-transform group-hover:scale-105">
+                <svg
+                  className="h-5 w-5 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 18h18M12 3l9 5H3l9-5z"
+                  />
+                </svg>
+              </span>
+              <span className="text-lg font-bold tracking-tight text-white">
+                Secure<span className="text-sky-400">Bank</span>
+              </span>
             </Link>
           </div>
 
           {/* Desktop Navigation Links */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
+            <div className="ml-10 flex items-center space-x-1.5">
               <Link
                 to="/"
-                className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
-                  isActive('/') || isActive('/home') ? 'bg-blue-700' : ''
-                }`}
+                className={navLinkClass(isActive("/") || isActive("/home"))}
               >
                 Home
               </Link>
-              
+
               {!user ? (
-                // Not logged in - show Sign In and Register
                 <>
                   <Link
                     to="/login"
-                    className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
-                      isActive('/login') ? 'bg-blue-700' : ''
-                    }`}
+                    className={navLinkClass(isActive("/login"))}
                   >
                     Sign In
                   </Link>
                   <Link
                     to="/register"
-                    className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
-                      isActive('/register') ? 'bg-blue-700' : ''
+                    className={`ml-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-150 ${
+                      isActive("/register")
+                        ? "bg-blue-500 text-white"
+                        : "bg-blue-600 text-white hover:bg-blue-500 shadow-sm shadow-blue-600/30"
                     }`}
                   >
                     Register
                   </Link>
                 </>
               ) : (
-                // Logged in
                 <>
-                  {user.role === 'admin' ? (
+                  {user.role === "admin" ? (
                     <Link
                       to="/admin"
-                      className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
-                        isActive('/admin') ? 'bg-blue-700' : ''
-                      }`}
+                      className={navLinkClass(isActive("/admin"))}
                     >
                       Admin Panel
                     </Link>
                   ) : (
                     <Link
                       to="/dashboard"
-                      className={`px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 ${
-                        isActive('/dashboard') ? 'bg-blue-700' : ''
-                      }`}
+                      className={navLinkClass(isActive("/dashboard"))}
                     >
                       Dashboard
                     </Link>
@@ -89,16 +116,25 @@ const Navbar = () => {
 
           {/* Desktop User Info & Logout */}
           {user && (
-            <div className="hidden md:flex items-center space-x-4">
-              <div className="text-sm">
-                <span className="text-blue-200">Welcome, </span>
-                <span className="font-medium">{user.username}</span>
-                <span className="text-blue-200 ml-2">({user.role})</span>
+            <div className="hidden md:flex items-center gap-3">
+              <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 pl-2 pr-3.5 py-1">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-xs font-bold uppercase text-white">
+                  {user.username?.slice(0, 2) || "U"}
+                </span>
+                <div className="flex items-center gap-2 text-sm">
+                  <span className="font-medium text-white">{user.username}</span>
+                  <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-sky-300">
+                    {user.role}
+                  </span>
+                </div>
               </div>
               <button
                 onClick={logout}
-                className="bg-red-500 hover:bg-red-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-1.5 text-sm font-medium text-rose-300 transition hover:bg-rose-500 hover:text-white"
               >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
                 Logout
               </button>
             </div>
@@ -106,17 +142,16 @@ const Navbar = () => {
 
           {/* Mobile menu button */}
           <div className="md:hidden">
-            <button 
+            <button
               onClick={toggleMobileMenu}
-              className="text-white hover:text-blue-200 focus:outline-none focus:text-blue-200"
+              aria-label="Toggle navigation menu"
+              className="inline-flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white focus:outline-none"
             >
               {isMobileMenuOpen ? (
-                // Close icon
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               ) : (
-                // Hamburger icon
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
@@ -127,50 +162,40 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-blue-700">
+          <div className="md:hidden pb-4 pt-2 border-t border-white/10">
+            <div className="space-y-1.5">
               <Link
                 to="/"
                 onClick={closeMobileMenu}
-                className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
-                  isActive('/') || isActive('/home') ? 'bg-blue-800' : ''
-                }`}
+                className={mobileLinkClass(isActive("/") || isActive("/home"))}
               >
                 Home
               </Link>
-              
+
               {!user ? (
-                // Not logged in - show Sign In and Register
                 <>
                   <Link
                     to="/login"
                     onClick={closeMobileMenu}
-                    className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
-                      isActive('/login') ? 'bg-blue-800' : ''
-                    }`}
+                    className={mobileLinkClass(isActive("/login"))}
                   >
                     Sign In
                   </Link>
                   <Link
                     to="/register"
                     onClick={closeMobileMenu}
-                    className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
-                      isActive('/register') ? 'bg-blue-800' : ''
-                    }`}
+                    className={mobileLinkClass(isActive("/register"))}
                   >
                     Register
                   </Link>
                 </>
               ) : (
-                // Logged in
                 <>
-                  {user.role === 'admin' ? (
+                  {user.role === "admin" ? (
                     <Link
                       to="/admin"
                       onClick={closeMobileMenu}
-                      className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
-                        isActive('/admin') ? 'bg-blue-800' : ''
-                      }`}
+                      className={mobileLinkClass(isActive("/admin"))}
                     >
                       Admin Panel
                     </Link>
@@ -178,27 +203,32 @@ const Navbar = () => {
                     <Link
                       to="/dashboard"
                       onClick={closeMobileMenu}
-                      className={`block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 ${
-                        isActive('/dashboard') ? 'bg-blue-800' : ''
-                      }`}
+                      className={mobileLinkClass(isActive("/dashboard"))}
                     >
                       Dashboard
                     </Link>
                   )}
-                  
+
                   {/* Mobile User Info */}
-                  <div className="px-3 py-2 text-sm border-t border-blue-600 mt-2">
-                    <div className="text-blue-200">Welcome, <span className="font-medium text-white">{user.username}</span></div>
-                    <div className="text-blue-200">Role: <span className="font-medium text-white">{user.role}</span></div>
+                  <div className="mt-3 pt-3 border-t border-white/10 px-3.5 py-2 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-xs font-bold uppercase text-white">
+                        {user.username?.slice(0, 2) || "U"}
+                      </span>
+                      <div>
+                        <div className="text-sm font-medium text-white">{user.username}</div>
+                        <div className="text-xs text-slate-400 capitalize">{user.role}</div>
+                      </div>
+                    </div>
                   </div>
-                  
+
                   {/* Mobile Logout */}
                   <button
                     onClick={() => {
                       logout();
                       closeMobileMenu();
                     }}
-                    className="block w-full text-left px-3 py-2 rounded-md text-base font-medium bg-red-500 hover:bg-red-600 mt-2"
+                    className="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition mt-1"
                   >
                     Logout
                   </button>
