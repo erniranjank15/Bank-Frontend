@@ -2,6 +2,11 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import {
+  ACCOUNT_INTEREST_RATES,
+  loadStoredList,
+  appendTransaction,
+} from '../utils/bankingHelpers';
 
 const Admin = () => {
   const { user, logout } = useAuth();
@@ -17,6 +22,7 @@ const Admin = () => {
   const [editingAccount, setEditingAccount] = useState(null);
   const [editUserData, setEditUserData] = useState({});
   const [editAccountData, setEditAccountData] = useState({});
+  const [adminTransactions, setAdminTransactions] = useState([]);
 
   const API_URL = import.meta.env.VITE_API_URL || "https://bank-4-yt2f.onrender.com";
 
@@ -66,6 +72,7 @@ const Admin = () => {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       setAccounts(accountsRes.data);
+      setAdminTransactions(loadStoredList('sb_admin_transactions'));
 
       setLoading(false);
     } catch (error) {
@@ -191,6 +198,14 @@ const Admin = () => {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
+      const updatedTx = appendTransaction('sb_admin_transactions', {
+        accountId: selectedAccountId,
+        type: 'deposit',
+        amount: Number(depositAmount),
+        note: 'Admin Deposit',
+      });
+      setAdminTransactions(updatedTx);
+
       toast.success('Deposit successful!');
       setDepositAmount('');
       setSelectedAccountId('');
@@ -211,6 +226,14 @@ const Admin = () => {
       await axios.post(`${API_URL}/accounts/${selectedAccountId}/withdraw?amount=${withdrawAmount}`, {}, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
+
+      const updatedTx = appendTransaction('sb_admin_transactions', {
+        accountId: selectedAccountId,
+        type: 'withdraw',
+        amount: Number(withdrawAmount),
+        note: 'Admin Withdrawal',
+      });
+      setAdminTransactions(updatedTx);
 
       toast.success('Withdrawal successful!');
       setWithdrawAmount('');
@@ -587,9 +610,16 @@ const Admin = () => {
                         <option value="fixed">Fixed</option>
                       </select>
                     ) : (
-                      <span className="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-semibold capitalize text-blue-700">
-                        {account.acc_type}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-semibold capitalize text-blue-700">
+                          {account.acc_type}
+                        </span>
+                        {ACCOUNT_INTEREST_RATES[account.acc_type?.toLowerCase()] > 0 && (
+                          <span className="text-[11px] font-semibold text-emerald-700">
+                            {ACCOUNT_INTEREST_RATES[account.acc_type?.toLowerCase()]}%
+                          </span>
+                        )}
+                      </div>
                     )}
                   </td>
                   <td className="px-5 py-3.5 font-semibold text-emerald-600 tabular-nums">
@@ -651,6 +681,71 @@ const Admin = () => {
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* Admin Transaction History */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">Recent Admin Transactions</h2>
+            <p className="text-xs text-slate-500">Deposits and withdrawals processed from the admin console</p>
+          </div>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
+            {adminTransactions.length} total
+          </span>
+        </div>
+
+        {adminTransactions.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th className="px-5 py-3.5">Transaction ID</th>
+                  <th className="px-5 py-3.5">Account No</th>
+                  <th className="px-5 py-3.5">Type</th>
+                  <th className="px-5 py-3.5">Date &amp; Time</th>
+                  <th className="px-5 py-3.5 text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {adminTransactions.map((tx) => {
+                  const isCredit = tx.type === 'deposit';
+                  return (
+                    <tr key={tx.id} className="hover:bg-slate-50/60 transition-colors">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-slate-700">{tx.id}</td>
+                      <td className="px-5 py-3.5 font-mono text-xs text-slate-600">#{tx.accountId}</td>
+                      <td className="px-5 py-3.5">
+                        <span
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
+                            isCredit
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-rose-50 text-rose-700 border border-rose-200'
+                          }`}
+                        >
+                          {tx.type}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5 text-xs text-slate-500 tabular-nums">
+                        {new Date(tx.timestamp).toLocaleString()}
+                      </td>
+                      <td
+                        className={`px-5 py-3.5 text-right font-bold tabular-nums ${
+                          isCredit ? 'text-emerald-600' : 'text-rose-600'
+                        }`}
+                      >
+                        {isCredit ? '+' : '-'}₹{tx.amount}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="p-8 text-center text-sm text-slate-500">
+            No admin transactions recorded in this browser yet.
+          </div>
+        )}
       </div>
     </div>
   );
